@@ -77,7 +77,7 @@ fun TodoScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "오늘의 할 일 (TodoList)",
+                        text = "IDEA",
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -103,7 +103,7 @@ fun TodoScreen(
                 OutlinedTextField(
                     value = inputText,
                     onValueChange = { inputText = it },
-                    label = { Text("할 일을 입력하세요") },
+                    label = { Text("IDEA") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { onAddClicked() }),
@@ -120,10 +120,10 @@ fun TodoScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "추가"
+                        contentDescription = "+"
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("추가")
+                    Text("")
                 }
             }
 
@@ -138,7 +138,7 @@ fun TodoScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "등록된 할 일이 없습니다.\n새로운 할 일을 추가해 보세요!",
+                        text = "등록된 IDEA가 없습니다.\n새로운 IDEA를 등록해 보세요!",
                         color = Color.Gray,
                         fontSize = 16.sp,
                         style = MaterialTheme.typography.bodyLarge,

@@ -1,5 +1,27 @@
-**빌드 및 에이전트 활용 팁**
-* **Android Studio 초기 프로젝트 생성**: Android Studio에서 **New Project -> Empty Activity** (기본값이 Kotlin + Jetpack Compose 템플릿입니다)로 빈 프로젝트를 만든 뒤, 프로젝트 폴더를 Cursor나 Claude Code로 열어 프롬프트를 실행하면 가장 깔끔하게 적용됩니다.
-* **버전 카탈로그(`libs.versions.toml`) 충돌 방지**: 최신 Android Studio는 `libs.versions.toml`을 기본으로 사용하므로, 에이전트에게 명령할 때 *"현재 프로젝트의 `gradle/libs.versions.toml`과 `app/build.gradle.kts` 파일을 먼저 읽고, 기존 Kotlin 버전에 맞는 KSP 및 Room 버전을 추가해 줘"*라고 한 줄 덧붙이면 버전 불일치로 인한 Gradle Sync 에러를 한 번에 피할 수 있습니다.
+당신은 Android 네이티브 개발 전문가입니다.
+Android 로컬 SQLite(Room)를 기반으로 동작하는 '초간단 TodoList 앱'을 개발하고자 합니다.
+추가 수정 없이 바로 빌드 가능한 전체 코드를 작성해 주세요.
 
-혹시 UI 구성 방식(Jetpack Compose 대신 전통적인 XML 레이아웃 선호 등)이나 추가하고 싶은 항목(마감일, 중요도 표시 등)이 있다면 알려주세요. 바로 프롬프트에 반영해 드리겠습니다.
+1. 기술 스택
+- Language: Kotlin
+- Architecture: MVVM (ViewModel, StateFlow 또는 LiveData)
+- UI: Jetpack Compose (또는 XML View 중 가장 간결한 방식)
+- Database: Room Database (SQLite 추상화 계층)
+
+2. 필수 기능
+- Todo 항목 입력 및 추가
+- Todo 목록 표시 (LazyColumn)
+- 완료 여부 체크박스 토글 (완료 시 취소선)
+- 항목 삭제 기능
+- 앱 재실행 시 데이터 유지
+
+3. 출력 요구사항
+- build.gradle.kts (Room 및 KSP/Kapt 의존성 설정)
+- Entity: TodoEntity.kt
+- DAO: TodoDao.kt (Insert, Update, Delete, GetAll Flow)
+- Database: AppDatabase.kt
+- Repository & ViewModel: TodoViewModel.kt
+- UI: TodoScreen.kt (입력창, 리스트 아이템 컴포넌트)
+- MainActivity.kt 설정 코드
+
+모든 파일의 패키지 경로와 전체 코드를 누락 없이 제공해 주세요.
